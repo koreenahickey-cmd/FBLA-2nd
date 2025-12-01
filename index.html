@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venice Local</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="logo">🏖️ Venice Local</div>
+      <nav id="navBar" class="nav" hidden>
+        <button class="nav-btn" data-view="businesses">All Businesses</button>
+        <button class="nav-btn" data-view="favorites">My Favorites</button>
+        <button class="nav-btn owner-only" data-view="addBusiness">Add My Business</button>
+        <button class="nav-btn" data-view="profile">Profile</button>
+        <button class="nav-btn" id="logoutBtn">Logout</button>
+      </nav>
+    </header>
+
+    <!-- Auth Screen -->
+    <section id="authScreen" class="card">
+      <h1>Support Downtown Venice, FL</h1>
+      <p>Discover local favorites, share reviews, and find special deals — all offline.</p>
+
+      <div class="auth-grid">
+        <div class="auth-card">
+          <h2>Create Account</h2>
+          <form id="signupForm">
+            <input type="text" id="signupName" placeholder="Full Name" required>
+            <input type="text" id="signupEmail" placeholder="Email or Username" required>
+            <input type="password" id="signupPassword" placeholder="Password" required>
+            <select id="signupRole" required>
+              <option value="">Select Role</option>
+              <option value="owner">Business Owner</option>
+              <option value="patron">Local Patron</option>
+            </select>
+            <label class="verification">
+              <input type="checkbox" id="robotCheck"> I'm not a robot
+            </label>
+            <label>Type the word <strong>VENICE</strong> to verify:</label>
+            <input type="text" id="verifyWord" placeholder="VENICE" required>
+            <div id="signupError" class="error"></div>
+            <button type="submit" class="primary">Create Account</button>
+          </form>
+        </div>
+
+        <div class="auth-card">
+          <h2>Sign In</h2>
+          <form id="loginForm">
+            <input type="text" id="loginEmail" placeholder="Email or Username" required>
+            <input type="password" id="loginPassword" placeholder="Password" required>
+            <label>Quick human check: What is 2 + 3?</label>
+            <input type="number" id="loginMath" placeholder="5" required>
+            <div id="loginError" class="error"></div>
+            <button type="submit" class="primary">Sign In</button>
+          </form>
+        </div>
+
+        <div class="auth-card guest-card">
+          <h2>Continue as Guest</h2>
+          <p>Browse businesses and reviews. To leave reviews or save favorites, sign up.</p>
+          <button id="guestBtn" class="secondary">Enter as Guest</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main App Screen -->
+    <section id="appScreen" hidden>
+      <div id="view-businesses" class="view">
+        <div class="filters card">
+          <input type="text" id="searchInput" placeholder="Search by name or keyword...">
+          <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Food">Food</option>
+            <option value="Retail">Retail</option>
+            <option value="Services">Services</option>
+          </select>
+          <select id="sortSelect">
+            <option value="alpha">Alphabetical</option>
+            <option value="rating">Highest Rating</option>
+            <option value="reviews">Most Reviewed</option>
+          </select>
+        </div>
+        <div id="businessList" class="grid"></div>
+        <div id="emptyBusiness" class="empty" hidden>No businesses found. Be the first to add one!</div>
+      </div>
+
+      <div id="view-favorites" class="view" hidden>
+        <div class="card"><h2>My Favorites</h2></div>
+        <div id="favoritesList" class="grid"></div>
+        <div id="emptyFavorites" class="empty" hidden>You haven't saved any local businesses yet.</div>
+      </div>
+
+      <div id="view-addBusiness" class="view" hidden>
+        <div class="card">
+          <h2>Add My Business</h2>
+          <form id="addBusinessForm" class="form-grid">
+            <input type="text" id="bizName" placeholder="Business Name" required>
+            <select id="bizCategory" required>
+              <option value="">Select Category</option>
+              <option value="Food">Food</option>
+              <option value="Retail">Retail</option>
+              <option value="Services">Services</option>
+            </select>
+            <input type="text" id="bizAddress" placeholder="Address (downtown Venice, FL)" required>
+            <textarea id="bizDescription" placeholder="Description" required></textarea>
+            <input type="text" id="bizHours" placeholder="Hours (e.g., Mon-Fri 8a-6p)" required>
+            <textarea id="bizDeals" placeholder="Special deals or coupons"></textarea>
+            <div id="addBizError" class="error"></div>
+            <button type="submit" class="primary">Save Business</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="view-profile" class="view" hidden>
+        <div class="card">
+          <h2>My Profile</h2>
+          <p><strong>Name:</strong> <span id="profileName"></span></p>
+          <p><strong>Email/Username:</strong> <span id="profileEmail"></span></p>
+          <p><strong>Role:</strong> <span id="profileRole"></span></p>
+          <button id="logoutBtnProfile" class="secondary">Logout</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business Detail Modal -->
+    <div id="detailModal" class="modal" hidden>
+      <div class="modal-content">
+        <button class="close" id="closeDetail">×</button>
+        <div id="detailBody"></div>
+      </div>
+    </div>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>

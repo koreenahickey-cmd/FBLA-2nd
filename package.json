@@ -1,0 +1,30 @@
+{
+  "name": "venice-local",
+  "version": "1.0.0",
+  "description": "Venice Local - Offline desktop review app for downtown Venice, FL small businesses.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.fbla.venicelocal",
+    "productName": "Venice Local",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity"
+    }
+  },
+  "author": "FBLA Project Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^29.1.0",
+    "electron-builder": "^24.13.3"
+  }
+}
