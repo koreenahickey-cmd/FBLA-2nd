@@ -1,0 +1,32 @@
+{
+  "name": "venice-local",
+  "version": "1.0.0",
+  "description": "Offline Electron app for discovering small businesses in downtown Venice, FL.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.fbla.venicelocal",
+    "productName": "Venice Local",
+    "files": [
+      "**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "keywords": [
+    "electron",
+    "local business",
+    "venice",
+    "fbla"
+  ],
+  "author": "FBLA Student",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  }
+}

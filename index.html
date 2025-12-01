@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venice Local</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Auth / Welcome Screen -->
+    <div id="auth-screen" class="screen">
+      <div class="card auth-card">
+        <h1 class="logo">Venice Local</h1>
+        <p class="subtitle">Discover and boost downtown Venice, FL favorites.</p>
+        <div class="auth-options">
+          <button id="show-signin" class="btn">Sign In</button>
+          <button id="show-signup" class="btn btn-secondary">Create Account</button>
+          <button id="continue-guest" class="btn btn-ghost">Continue as Guest</button>
+        </div>
+
+        <div id="signin-form" class="hidden form-block">
+          <h2>Sign In</h2>
+          <div class="input-group">
+            <label>Email or Username</label>
+            <input type="text" id="signin-username" />
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="signin-password" />
+          </div>
+          <div class="input-group">
+            <label>Solve to continue: What is 4 + 3?</label>
+            <input type="text" id="signin-captcha" placeholder="Enter answer" />
+          </div>
+          <div class="input-group error" id="signin-error"></div>
+          <button id="signin-submit" class="btn">Login</button>
+        </div>
+
+        <div id="signup-form" class="hidden form-block">
+          <h2>Create Account</h2>
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="signup-name" />
+          </div>
+          <div class="input-group">
+            <label>Email or Username</label>
+            <input type="text" id="signup-username" />
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="signup-password" />
+          </div>
+          <div class="input-group">
+            <label>Role</label>
+            <select id="signup-role">
+              <option value="patron">Local Patron</option>
+              <option value="owner">Business Owner</option>
+            </select>
+          </div>
+          <div class="verification">
+            <label><input type="checkbox" id="signup-human" /> I'm not a robot</label>
+            <div class="input-group">
+              <label>Type the word "VENICE" to verify</label>
+              <input type="text" id="signup-captcha" placeholder="VENICE" />
+            </div>
+          </div>
+          <div class="input-group error" id="signup-error"></div>
+          <button id="signup-submit" class="btn">Create Account</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App Screen -->
+    <div id="app-screen" class="screen hidden">
+      <header class="top-nav">
+        <div class="brand">
+          <span class="logo">Venice Local</span>
+        </div>
+        <nav class="nav-links">
+          <button data-tab="list" class="nav-btn active">All Businesses</button>
+          <button data-tab="favorites" class="nav-btn">My Favorites</button>
+          <button data-tab="profile" class="nav-btn">Profile</button>
+          <button id="add-business-btn" class="nav-btn hidden">Add My Business</button>
+          <button id="logout-btn" class="nav-btn warn">Logout</button>
+        </nav>
+      </header>
+
+      <main class="content">
+        <!-- Business List -->
+        <section id="list-view" class="tab">
+          <div class="filters">
+            <input type="text" id="search-input" placeholder="Search by name or keyword" />
+            <select id="category-filter">
+              <option value="all">All Categories</option>
+              <option value="Food">Food</option>
+              <option value="Retail">Retail</option>
+              <option value="Services">Services</option>
+              <option value="Arts">Arts</option>
+            </select>
+            <select id="sort-filter">
+              <option value="rating">Highest Rating</option>
+              <option value="reviews">Most Reviewed</option>
+              <option value="alpha">Alphabetical</option>
+            </select>
+          </div>
+          <div id="business-list" class="card-grid"></div>
+          <div id="list-empty" class="empty hidden">No businesses found. Be the first to add one!</div>
+        </section>
+
+        <!-- Favorites -->
+        <section id="favorites-view" class="tab hidden">
+          <h2>My Favorites</h2>
+          <div id="favorites-list" class="card-grid"></div>
+          <div id="favorites-empty" class="empty">You haven’t saved any local businesses yet.</div>
+        </section>
+
+        <!-- Profile -->
+        <section id="profile-view" class="tab hidden">
+          <h2>Profile</h2>
+          <div id="profile-details" class="card"></div>
+        </section>
+
+        <!-- Add / Edit Business -->
+        <section id="add-business-view" class="tab hidden">
+          <h2 id="business-form-title">Add My Business</h2>
+          <div class="card">
+            <div class="input-group">
+              <label>Name</label>
+              <input type="text" id="biz-name" />
+            </div>
+            <div class="input-group">
+              <label>Category</label>
+              <select id="biz-category">
+                <option value="Food">Food</option>
+                <option value="Retail">Retail</option>
+                <option value="Services">Services</option>
+                <option value="Arts">Arts</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label>Address <small>(Must be downtown Venice, FL)</small></label>
+              <input type="text" id="biz-address" />
+            </div>
+            <div class="input-group">
+              <label>Description</label>
+              <textarea id="biz-description"></textarea>
+            </div>
+            <div class="input-group">
+              <label>Hours</label>
+              <input type="text" id="biz-hours" placeholder="Mon-Fri 8am-5pm" />
+            </div>
+            <div class="input-group">
+              <label>Special Deals / Coupons</label>
+              <textarea id="biz-deals" placeholder="10% off for locals"></textarea>
+            </div>
+            <div class="input-group error" id="biz-error"></div>
+            <button id="biz-submit" class="btn">Save Business</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Business Detail Modal -->
+    <div id="detail-modal" class="modal hidden">
+      <div class="modal-content">
+        <span id="detail-close" class="close">&times;</span>
+        <div id="detail-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
